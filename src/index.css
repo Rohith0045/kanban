@@ -1,0 +1,343 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --column-bg: rgba(30, 41, 59, 0.7);
+  --card-bg: rgba(51, 65, 85, 0.8);
+  --text-active: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-color: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --danger-color: #ef4444;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Priority Colors */
+  --prio-low: #10b981;
+  --prio-medium: #f59e0b;
+  --prio-high: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-active);
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 2rem;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.board {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  height: 100%;
+  align-items: flex-start;
+}
+
+.column {
+  background: var(--column-bg);
+  backdrop-filter: blur(12px);
+  border: var(--glass-border);
+  border-radius: 12px;
+  min-width: 300px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  padding: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+  min-height: 28px;
+}
+
+.column-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-active);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.column-title:hover {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--text-secondary);
+}
+
+.column-title-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--accent-color);
+  color: var(--text-active);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  width: 100%;
+  outline: none;
+}
+
+.task-count {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.delete-column-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.delete-column-btn:hover {
+  opacity: 1;
+  color: var(--danger-color);
+}
+
+
+.task-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem;
+  min-height: 100px;
+}
+
+.task-card {
+  background: var(--card-bg);
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  background: rgba(71, 85, 105, 0.9);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.task-card.priority-high {
+  border-left: 3px solid var(--prio-high);
+}
+
+.task-card.priority-medium {
+  border-left: 3px solid var(--prio-medium);
+}
+
+.task-card.priority-low {
+  border-left: 3px solid var(--prio-low);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.priority-select {
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  padding: 2px 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+.priority-select.high {
+  color: var(--prio-high);
+}
+
+.priority-select.medium {
+  color: var(--prio-medium);
+}
+
+.priority-select.low {
+  color: var(--prio-low);
+}
+
+.delete-task-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0;
+}
+
+.task-card:hover .delete-task-btn {
+  opacity: 1;
+}
+
+.delete-task-btn:hover {
+  color: var(--danger-color);
+}
+
+.task-content {
+  color: var(--text-active);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-break: break-word;
+  padding: 0 0.25rem;
+}
+
+.task-edit-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--accent-color);
+  color: var(--text-active);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+}
+
+/* Add Task Styles */
+.add-task-container {
+  margin-top: 1rem;
+}
+
+.add-task-btn {
+  width: 100%;
+  background: transparent; //rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.add-task-btn.confirm {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.add-task-btn.confirm:hover {
+  background: var(--accent-hover);
+}
+
+.add-task-input {
+  width: 100%;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: var(--glass-border);
+  border-radius: 6px;
+  color: var(--text-active);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.add-task-input:focus {
+  border-color: var(--accent-color);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Add Column Button */
+.add-column-container {
+  min-width: 300px;
+  padding-top: 0;
+}
+
+.add-column-btn {
+  width: 100%;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-column-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-active);
+  border-color: var(--text-secondary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
